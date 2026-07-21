@@ -23,14 +23,18 @@ The Chinook database represents a digital media store, including data for artist
 ```text
 chinook-business-intelligence/
 │
+├── README.md               # Project documentation
+|
 ├── data/
 │   └── chinook.db          # SQLite database file
 ├── queries/
-│   ├── 01_sales_performance.sql
-│   ├── 02_customer_insights.sql
-│   └── 03_genre_popularity.sql
-├── README.md               # Project documentation
-|── .gitignore              # Ignores temp files
-├── screenshots/
+│   ├── 01_database_exploration.sql
+│   ├── 02_customer_analysis.sql
+|   ├── 03_sales_analysis.sql
+|   ├── 04_product_analysis.sql
+│   └── 05_business_questions.sql
 │
-└── results/
+├── docs/
+    ├── schema.md
+    └── business_questions.md
+└── screenshots/
