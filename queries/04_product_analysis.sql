@@ -22,7 +22,9 @@ ORDER BY
 
 --Task 2
 --Business Question: Which tracks generated the highest revenue?
-SELECT t.TrackId, t.Name AS TrackName,
+SELECT 
+    t.TrackId, 
+    t.Name AS TrackName,
     ROUND(SUM(il.UnitPrice * il.Quantity), 2) AS Revenue
 FROM Track AS t
 JOIN InvoiceLine AS il
@@ -66,7 +68,8 @@ GROUP BY
     a.ArtistId,
     a.Name
 ORDER BY
-    Revenue DESC;
+    Revenue DESC
+LIMIT 10;
 
 
 
