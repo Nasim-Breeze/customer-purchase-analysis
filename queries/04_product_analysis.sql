@@ -3,36 +3,46 @@
 -- Phase 3 - Product Analysis
 -- =====================================================
 
+--TIPS:
+--Popularity → COUNT()
+--Revenue → SUM(UnitPrice * Quantity)
+
+
+
 --Task 1
 --Business Question: Which tracks have been purchased the most?
-SELECT TOP 10
+SELECT
     t.TrackId,
     t.Name AS TrackName,
     COUNT(*) AS TotalPurchases
 FROM Track AS t
 JOIN InvoiceLine AS il
-    ON t.TrackId = il.TrackId
-GROUP BY
+    ON  t.TrackId=il.TrackId
+GROUP BY 
     t.TrackId,
     t.Name
-ORDER BY
+ORDER BY 
     TotalPurchases DESC,
-    TrackName;
+    TrackName; 
+
 
 
 --Task 2
 --Business Question: Which tracks generated the highest revenue?
-SELECT t.TrackId, t.Name AS TrackName,
+SELECT 
+    t.TrackId, 
+    t.Name AS TrackName,
     ROUND(SUM(il.UnitPrice * il.Quantity), 2) AS Revenue
 FROM Track AS t
 JOIN InvoiceLine AS il
-on  t.TrackId=il.TrackId
+    ON  t.TrackId=il.TrackId
 GROUP BY 
     t.TrackId,
     t.Name
 ORDER BY 
     Revenue DESC,
-    TrackName;
+    TrackName
+LIMIT 10;
 
 
 --Task 3
@@ -42,11 +52,12 @@ SELECT
     COUNT(*) AS TotalPurchases
 From InvoiceLine AS il
 JOIN Track AS t
-on il.TrackId=t.TrackId
+    ON il.TrackId=t.TrackId
 JOIN Genre AS G 
-on t.GenreId=g.GenreId
+    ON t.GenreId=g.GenreId
 GROUP BY g.Name
-ORDER BY TotalPurchases DESC;
+ORDER BY TotalPurchases DESC
+LIMIT 10;
 
 
 --Task 4
@@ -66,13 +77,6 @@ GROUP BY
     a.ArtistId,
     a.Name
 ORDER BY
-    Revenue DESC;
+    Revenue DESC
+LIMIT 10;
 
-
-
-
-
-
---TIPS:
---Popularity → COUNT()
---Revenue → SUM(UnitPrice * Quantity)
